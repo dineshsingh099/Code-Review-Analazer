@@ -64,9 +64,9 @@ const Home = () => {
 					</h1>
 
 					<p>
-						Experience lightning-fast, high-accuracy code analysis. Upload
-						entire projects or paste snippets to identify bugs, security risks,
-						and performance bottlenecks instantly.
+						Paste or upload your code and get a clear review report with bugs,
+						security risks and performance issues, plus a corrected version of
+						your code.
 					</p>
 
 					<div className="cta-group">
@@ -145,8 +145,8 @@ const Home = () => {
 
 					<FeatureCard
 						icon={<Folder size={24} />}
-						title="Project Support"
-						desc="Upload and review complete projects easily."
+						title="File Upload"
+						desc="Paste code or upload a source file to review."
 					/>
 
 					<FeatureCard
@@ -176,7 +176,7 @@ const Home = () => {
 						<div className="how-card glass">
 							<div className="step">01</div>
 							<h3>Upload Code</h3>
-							<p>Paste your code or upload your project files.</p>
+							<p>Paste your code or upload a source file.</p>
 						</div>
 
 						<div className="how-card glass">
@@ -188,14 +188,32 @@ const Home = () => {
 						<div className="how-card glass">
 							<div className="step">03</div>
 							<h3>Get Results</h3>
-							<p>Receive suggestions, improvements, and reports instantly.</p>
+							<p>Get a clear report with issues, a fix, and tests to try.</p>
 						</div>
 					</div>
 				</div>
 			</section>
 
-			<footer className="container">
+			<footer className="container" id="contact">
 				<div className="footer-content">
+					<p>
+						Built by Dinesh Singh ·{" "}
+						<a
+							href="https://github.com/dineshsingh099"
+							target="_blank"
+							rel="noreferrer"
+						>
+							GitHub
+						</a>{" "}
+						·{" "}
+						<a
+							href="https://www.linkedin.com/in/dineshsingh09"
+							target="_blank"
+							rel="noreferrer"
+						>
+							LinkedIn
+						</a>
+					</p>
 					<p>© 2026 CodeReviewAI. All rights reserved.</p>
 				</div>
 			</footer>
