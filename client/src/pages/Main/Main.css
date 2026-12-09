@@ -1,0 +1,356 @@
+.main {
+	flex: 1;
+	min-height: 100vh;
+	padding-bottom: 15vh;
+	position: relative;
+	background: radial-gradient(circle at top left, #14142b, #0a0a18 65%);
+}
+
+.nav {
+	display: flex;
+	align-items: center;
+	justify-content: space-between;
+	font-size: 20px;
+	font-weight: 600;
+	padding: 14px 20px;
+	color: #f1f1f1;
+	background: rgba(12, 12, 37, 0.85);
+	backdrop-filter: blur(6px);
+	border-bottom: 1px solid rgba(94, 129, 255, 0.35);
+	letter-spacing: 0.3px;
+}
+
+.profile-icon {
+	width: 36px;
+	height: 36px;
+	background: linear-gradient(135deg, #5e81ff, #38d39f);
+	color: white;
+	border-radius: 50%;
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	font-weight: 700;
+	font-size: 16px;
+	cursor: pointer;
+	box-shadow: 0 0 0 2px rgba(94, 129, 255, 0.25);
+}
+
+.editor-layout {
+	margin-top: 22px;
+	display: flex;
+	gap: 20px;
+	padding: 0 20px;
+	height: 100%;
+	margin-bottom: 20px;
+}
+
+.editor-left,
+.editor-right {
+	flex: 1;
+	min-width: 0;
+	border-radius: 14px;
+	height: 85vh;
+	display: flex;
+	flex-direction: column;
+}
+
+.editor-left {
+	background: linear-gradient(160deg, #191932, #22223f);
+	border: 1px solid rgba(94, 129, 255, 0.35);
+	padding: 14px;
+	gap: 10px;
+	box-shadow: 0 10px 30px rgba(0, 0, 0, 0.35);
+	transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.editor-left:focus-within {
+	border-color: #5e81ff;
+	box-shadow: 0 10px 30px rgba(94, 129, 255, 0.2);
+}
+
+.button-group {
+	display: flex;
+	gap: 10px;
+	margin-bottom: 10px;
+}
+
+.upload-btn {
+	display: inline-flex;
+	align-items: center;
+	padding: 8px 14px;
+	background: rgba(94, 129, 255, 0.12);
+	color: #cdd8ff;
+	border: 1px solid rgba(94, 129, 255, 0.4);
+	border-radius: 8px;
+	cursor: pointer;
+	font-size: 14px;
+	transition: background 0.15s ease;
+}
+
+.upload-btn:hover {
+	background: rgba(94, 129, 255, 0.22);
+}
+
+.upload-btn .material-icons {
+	margin-right: 6px;
+	font-size: 18px;
+}
+
+.clear-btn {
+	display: inline-flex;
+	align-items: center;
+	padding: 8px 14px;
+	background: rgba(255, 90, 90, 0.1);
+	color: #ffb3b3;
+	border: 1px solid rgba(255, 90, 90, 0.35);
+	border-radius: 8px;
+	cursor: pointer;
+	font-size: 14px;
+	transition: background 0.15s ease;
+}
+
+.clear-btn:hover:not(:disabled) {
+	background: rgba(255, 90, 90, 0.2);
+}
+
+.clear-btn:disabled {
+	opacity: 0.4;
+	cursor: not-allowed;
+}
+
+.clear-btn .material-icons {
+	margin-right: 6px;
+	font-size: 18px;
+}
+
+.code-block-wrapper {
+	border-radius: 10px;
+	overflow: hidden;
+	margin: 10px 0;
+	border: 1px solid rgba(94, 129, 255, 0.25);
+}
+
+.code-block-toolbar {
+	display: flex;
+	align-items: center;
+	justify-content: space-between;
+	padding: 6px 12px;
+	background: rgba(94, 129, 255, 0.12);
+	border-bottom: 1px solid rgba(94, 129, 255, 0.25);
+}
+
+.code-block-lang {
+	font-size: 12px;
+	color: #9db1ff;
+	text-transform: uppercase;
+	letter-spacing: 0.5px;
+}
+
+.copy-code-btn {
+	display: inline-flex;
+	align-items: center;
+	gap: 4px;
+	background: transparent;
+	border: none;
+	color: #cdd8ff;
+	font-size: 12px;
+	cursor: pointer;
+	padding: 4px 8px;
+	border-radius: 6px;
+	transition: background 0.15s ease;
+}
+
+.copy-code-btn:hover {
+	background: rgba(255, 255, 255, 0.1);
+}
+
+.copy-code-btn .material-icons {
+	font-size: 15px;
+}
+
+.textarea-container {
+	position: relative;
+	flex: 1;
+	display: flex;
+}
+
+.editor-left textarea {
+	flex: 1;
+	width: 100%;
+	background-color: #14142a;
+	color: #e6e6f0;
+	font-family: "Fira Code", "Consolas", monospace;
+	font-size: 14px;
+	line-height: 1.5;
+	padding: 14px;
+	padding-bottom: 56px;
+	border: 1px solid rgba(255, 255, 255, 0.06);
+	border-radius: 10px;
+	resize: none;
+	min-height: 460px;
+}
+
+.editor-left textarea:focus {
+	outline: none;
+	border-color: rgba(94, 129, 255, 0.5);
+}
+
+.analyze-btn {
+	position: absolute;
+	bottom: 14px;
+	right: 14px;
+	display: inline-flex;
+	align-items: center;
+	gap: 6px;
+	padding: 9px 18px;
+	background: linear-gradient(135deg, #5e81ff, #4361ee);
+	color: white;
+	border-radius: 8px;
+	cursor: pointer;
+	font-size: 14px;
+	font-weight: 600;
+	border: none;
+	box-shadow: 0 6px 18px rgba(67, 97, 238, 0.4);
+	transition: transform 0.12s ease, opacity 0.12s ease;
+}
+
+.analyze-btn:hover:not(:disabled) {
+	transform: translateY(-1px);
+}
+
+.analyze-btn:disabled {
+	opacity: 0.6;
+	cursor: not-allowed;
+}
+
+.editor-right {
+	background: linear-gradient(160deg, #14142a, #191933);
+	border: 1px solid rgba(56, 211, 159, 0.3);
+	padding: 16px;
+	overflow-y: auto;
+	box-shadow: 0 10px 30px rgba(0, 0, 0, 0.35);
+}
+
+.output-header {
+	color: #f5f5f5;
+	font-size: 14px;
+	font-weight: 700;
+	margin-bottom: 12px;
+	padding-bottom: 8px;
+	border-bottom: 1px solid rgba(56, 211, 159, 0.3);
+	text-transform: uppercase;
+	letter-spacing: 1.5px;
+}
+
+.output-content {
+	flex: 1;
+	overflow-y: auto;
+}
+
+.empty-state {
+	color: #7d7d99;
+	font-size: 14px;
+	text-align: center;
+	margin-top: 40px;
+}
+
+.formatted-output {
+	color: #e6e6f0;
+	font-size: 14.5px;
+	line-height: 1.65;
+}
+
+.formatted-output h2 {
+	font-size: 15px;
+	text-transform: uppercase;
+	letter-spacing: 1px;
+	color: #38d39f;
+	margin: 22px 0 10px;
+	padding-bottom: 6px;
+	border-bottom: 1px solid rgba(56, 211, 159, 0.25);
+}
+
+.formatted-output h2:first-child {
+	margin-top: 0;
+}
+
+.formatted-output p {
+	margin: 8px 0;
+}
+
+.formatted-output ol,
+.formatted-output ul {
+	padding-left: 22px;
+	margin: 8px 0;
+}
+
+.formatted-output li {
+	margin: 6px 0;
+}
+
+.formatted-output strong {
+	color: #ffd166;
+}
+
+.formatted-output .inline-code {
+	background: rgba(255, 255, 255, 0.08);
+	padding: 2px 6px;
+	border-radius: 5px;
+	font-family: "Fira Code", monospace;
+	font-size: 13px;
+	color: #9fd3ff;
+}
+
+.formatted-output pre {
+	margin: 10px 0;
+}
+
+.formatted-output table {
+	border-collapse: collapse;
+	width: 100%;
+	margin: 10px 0;
+	font-size: 13.5px;
+}
+
+.formatted-output th,
+.formatted-output td {
+	border: 1px solid rgba(255, 255, 255, 0.12);
+	padding: 6px 10px;
+	text-align: left;
+}
+
+.loading {
+	display: flex;
+	flex-direction: column;
+	align-items: center;
+	justify-content: center;
+	height: 100%;
+	color: #38d39f;
+	text-align: center;
+	animation: fadeIn 0.5s ease-in-out;
+}
+
+.spinner {
+	width: 36px;
+	height: 36px;
+	border: 3px solid #38d39f;
+	border-top-color: transparent;
+	border-radius: 50%;
+	animation: spin 1s linear infinite;
+	margin-bottom: 12px;
+}
+
+@keyframes spin {
+	to {
+		transform: rotate(360deg);
+	}
+}
+
+@keyframes fadeIn {
+	from {
+		opacity: 0;
+	}
+	to {
+		opacity: 1;
+	}
+}

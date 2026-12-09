@@ -1,0 +1,12 @@
+{
+	"rewrites": [
+		{
+			"source": "/users/:path*",
+			"destination": "https://YOUR-BACKEND.onrender.com/users/:path*"
+		},
+		{
+			"source": "/(.*)",
+			"destination": "/index.html"
+		}
+	]
+}
