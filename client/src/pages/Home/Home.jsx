@@ -57,7 +57,7 @@ const Home = () => {
 
 			<header className="hero container" id="home">
 				<div className="hero-text">
-					<span className="badge">Powered by Gemini 2.0 Flash</span>
+					<span className="badge">Powered by Google Gemini</span>
 
 					<h1>
 						Accelerate Your <span>Code Reviews</span> with AI
@@ -76,10 +76,10 @@ const Home = () => {
 
 						<div className="stats">
 							<div>
-								<b>100%</b> Accuracy
+								<b>Instant</b> AI Analysis
 							</div>
 							<div>
-								<b>Instant</b> PDF Reports
+								<b>Structured</b> Review Reports
 							</div>
 						</div>
 					</div>
