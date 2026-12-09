@@ -39,9 +39,7 @@ const Home = () => {
 						<a href="#how-it-works" onClick={() => setOpen(false)}>
 							How it Works
 						</a>
-						<a href="#contact" onClick={() => setOpen(false)}>
-							Contact
-						</a>
+						
 					</div>
 
 					<Link to="/login" className="btn-primary login-btn">
