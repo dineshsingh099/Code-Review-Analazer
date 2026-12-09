@@ -2,7 +2,30 @@ import React, { useState, useEffect, useRef, useContext } from "react";
 import "./Sidebar.css";
 import { UserDataContext } from "../../Context/UserDataContext";
 
-function Sidebar({ onSelectHistory, onNewChat, onLogout }) {
+const MOBILE_QUERY = "(max-width: 767px)";
+
+const useIsMobile = () => {
+	const [isMobile, setIsMobile] = useState(
+		() => window.matchMedia(MOBILE_QUERY).matches,
+	);
+
+	useEffect(() => {
+		const media = window.matchMedia(MOBILE_QUERY);
+		const handler = (e) => setIsMobile(e.matches);
+		media.addEventListener("change", handler);
+		return () => media.removeEventListener("change", handler);
+	}, []);
+
+	return isMobile;
+};
+
+function Sidebar({
+	onSelectHistory,
+	onNewChat,
+	onLogout,
+	mobileOpen = false,
+	onCloseMobile = () => {},
+}) {
 	const [extended, setExtended] = useState(false);
 	const [history, setHistory] = useState([]);
 	const [historyLoading, setHistoryLoading] = useState(true);
@@ -13,6 +36,8 @@ function Sidebar({ onSelectHistory, onNewChat, onLogout }) {
 	const menuRef = useRef(null);
 
 	const { refreshTrigger } = useContext(UserDataContext);
+	const isMobile = useIsMobile();
+	const isOpen = isMobile ? mobileOpen : extended;
 
 	const fetchHistory = async () => {
 		setHistoryLoading(true);
@@ -55,6 +80,21 @@ function Sidebar({ onSelectHistory, onNewChat, onLogout }) {
 		document.addEventListener("mousedown", handleClickOutside);
 		return () => document.removeEventListener("mousedown", handleClickOutside);
 	}, []);
+
+	const handleMenuClick = () => {
+		if (isMobile) onCloseMobile();
+		else setExtended((prev) => !prev);
+	};
+
+	const handleNewChat = () => {
+		onNewChat();
+		if (isMobile) onCloseMobile();
+	};
+
+	const handleSelect = (item) => {
+		onSelectHistory(item);
+		if (isMobile) onCloseMobile();
+	};
 
 	const handleDeleteOne = async (id) => {
 		setOpenMenuId(null);
@@ -113,21 +153,27 @@ function Sidebar({ onSelectHistory, onNewChat, onLogout }) {
 	};
 
 	return (
-		<div className="sidebar">
+		<aside
+			className={`sidebar ${isOpen ? "extended" : ""} ${
+				mobileOpen ? "mobile-open" : ""
+			}`}
+		>
 			<div className="top">
 				<span
-					onClick={() => setExtended((prev) => !prev)}
+					onClick={handleMenuClick}
 					className="menu material-icons"
+					role="button"
+					aria-label="Toggle menu"
 				>
-					menu
+					{isMobile && mobileOpen ? "close" : "menu"}
 				</span>
 
-				<div className="new-chat" onClick={onNewChat}>
+				<div className="new-chat" onClick={handleNewChat}>
 					<span className="material-icons">add</span>
-					{extended ? <p>New chat</p> : null}
+					{isOpen ? <p>New chat</p> : null}
 				</div>
 
-				{extended ? (
+				{isOpen ? (
 					<div className="recent" ref={menuRef}>
 						<div className="recent-title-row">
 							<p className="recent-title">History</p>
@@ -156,7 +202,7 @@ function Sidebar({ onSelectHistory, onNewChat, onLogout }) {
 										<div key={itemKey} className="recent-entry">
 											<div
 												className="recent-entry-main"
-												onClick={() => onSelectHistory(item)}
+												onClick={() => handleSelect(item)}
 											>
 												<span className="material-icons">history</span>
 												<p>{(item.prompt || "").slice(0, 15)}...</p>
@@ -208,10 +254,10 @@ function Sidebar({ onSelectHistory, onNewChat, onLogout }) {
 			<div className="bottom">
 				<div className="bottom-item" onClick={onLogout}>
 					<span className="material-icons">logout</span>
-					{extended ? <p>Logout</p> : null}
+					{isOpen ? <p>Logout</p> : null}
 				</div>
 			</div>
-		</div>
+		</aside>
 	);
 }
 

@@ -29,7 +29,7 @@ function CopyButton({ text }) {
 	);
 }
 
-function Main({ selectedHistory, username }) {
+function Main({ selectedHistory, username, onMenuClick }) {
 	const [code, setCode] = useState("");
 	const [output, setOutput] = useState("");
 	const [isAnalyzing, setIsAnalyzing] = useState(false);
@@ -121,7 +121,17 @@ function Main({ selectedHistory, username }) {
 	return (
 		<div className="main">
 			<div className="nav">
-				<p>Code Analyzer</p>
+				<div className="nav-left">
+					<button
+						type="button"
+						className="nav-menu-btn"
+						onClick={onMenuClick}
+						aria-label="Open menu"
+					>
+						<span className="material-icons">menu</span>
+					</button>
+					<p>Code Analyzer</p>
+				</div>
 				<div className="profile-icon" title={displayName}>
 					{firstLetter}
 				</div>

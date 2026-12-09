@@ -10,6 +10,7 @@ const Dashboard = () => {
 	const { user, setUser } = useContext(UserDataContext);
 	const [loading, setLoading] = useState(true);
 	const [selectedHistory, setSelectedHistory] = useState(null);
+	const [mobileOpen, setMobileOpen] = useState(false);
 	const navigate = useNavigate();
 
 	useEffect(() => {
@@ -30,6 +31,14 @@ const Dashboard = () => {
 		else setLoading(false);
 	}, [navigate, setUser, user]);
 
+	useEffect(() => {
+		const onResize = () => {
+			if (window.innerWidth > 767) setMobileOpen(false);
+		};
+		window.addEventListener("resize", onResize);
+		return () => window.removeEventListener("resize", onResize);
+	}, []);
+
 	const handleLogout = async () => {
 		await axios.post("/users/logout", {}, { withCredentials: true });
 		setUser(null);
@@ -44,7 +53,7 @@ const Dashboard = () => {
 		setSelectedHistory(null);
 	};
 
-	if (loading) return <div>Loading...</div>;
+	if (loading) return <div className="dashboard-loading">Loading...</div>;
 
 	return (
 		<div className="dashboard-wrapper">
@@ -52,9 +61,22 @@ const Dashboard = () => {
 				onSelectHistory={handleSelectHistory}
 				onNewChat={handleNewChat}
 				onLogout={handleLogout}
+				mobileOpen={mobileOpen}
+				onCloseMobile={() => setMobileOpen(false)}
 			/>
 
-			<Main selectedHistory={selectedHistory} username={user?.name} />
+			{mobileOpen && (
+				<div
+					className="sidebar-backdrop"
+					onClick={() => setMobileOpen(false)}
+				/>
+			)}
+
+			<Main
+				selectedHistory={selectedHistory}
+				username={user?.name}
+				onMenuClick={() => setMobileOpen(true)}
+			/>
 		</div>
 	);
 };
