@@ -39,7 +39,9 @@ const Home = () => {
 						<a href="#how-it-works" onClick={() => setOpen(false)}>
 							How it Works
 						</a>
-						
+						<Link to="/contact" onClick={() => setOpen(false)}>
+							Contact
+						</Link>
 					</div>
 
 					<Link to="/login" className="btn-primary login-btn">
@@ -192,7 +194,7 @@ const Home = () => {
 				</div>
 			</section>
 
-			<footer className="container" id="contact">
+			<footer className="container">
 				<div className="footer-content">
 					<p>
 						Built by Dinesh Singh ·{" "}
