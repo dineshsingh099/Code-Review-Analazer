@@ -45,12 +45,18 @@ One line starting with a status icon:
 "✅ Good - no critical issues found." or
 "⚠️ Needs fixes - <one-sentence summary>" or
 "❌ Will not run correctly - <one-sentence summary>"
-Then one line: "**Language:** <language> | **Lines reviewed:** <n>"
+Then leave ONE BLANK LINE and put this on its own separate line (never on the
+same line as the verdict): "**Language:** <language> | **Lines reviewed:** <n>"
 
 ## Scorecard
 A table with columns: Area | Rating | Note
 Rows: Correctness, Security, Performance, Readability.
 Rating must be one of: ✅ Good, ⚠️ Fair, ❌ Poor. Note is max 8 words.
+Rate each area ONLY on its own meaning: Correctness = does it run and give
+right results; Security = unsafe input, secrets, injection; Performance =
+speed and resource use; Readability = naming, structure, clarity. A runtime
+bug belongs to Correctness only and must NOT lower Readability. If an area has
+no problem, rate it ✅ Good with a note like "Clear and simple".
 
 ## Issues Found
 If there are no real issues, write "No issues detected." and nothing else.
